@@ -2364,3 +2364,153 @@ details p {
   justify-content: flex-start;
   margin-top: 24px;
 }
+
+/* Storm & tree removal emphasis (Dec 2026) */
+.top-actions a.nav-storm {
+  padding: 9px 12px;
+  color: #171512;
+  background: #f6a62d;
+  border-radius: 4px;
+}
+
+.top-actions a.nav-storm:hover,
+.top-actions a.nav-storm:focus-visible {
+  color: #fff;
+  background: var(--orange);
+}
+
+/* Field videos are portrait phone clips: show the whole frame instead of cropping to 16:10. */
+.storm-feature {
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+}
+
+.storm-feature video {
+  aspect-ratio: 9 / 16;
+  min-height: 0;
+  max-height: 640px;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.tree-job {
+  display: grid;
+  gap: clamp(22px, 4vw, 44px);
+  background: var(--charcoal);
+  color: #fff8eb;
+}
+
+.tree-job h2,
+.tree-job h3 {
+  margin: 6px 0 12px;
+  color: #fff8eb;
+  font-family: "Archivo", "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 4.4vw, 52px);
+  line-height: 1.02;
+}
+
+.tree-job .reviews-kicker {
+  color: #f6a62d;
+}
+
+.tree-job p {
+  color: rgba(255, 248, 235, 0.86);
+}
+
+.tree-job .check-list li {
+  color: #fff8eb;
+}
+
+.tree-job-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 12px;
+}
+
+.tree-job .contact-link {
+  color: #f6a62d;
+  font-weight: 800;
+}
+
+.tree-job-media {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tree-job-media video {
+  display: block;
+  width: 100%;
+  max-height: 64vh;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #000;
+  border-radius: 8px;
+}
+
+.tree-job-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tree-job-grid figure,
+.storm-location-photo {
+  margin: 0;
+}
+
+.tree-job-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.storm-location-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 60%;
+  border-radius: 6px;
+}
+
+.storm-location-photo figcaption {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .storm-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .storm-feature video {
+    max-height: 72vh;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .storm-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .tree-job {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+
+  .tree-job-media {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .tree-job-media video {
+    max-height: 620px;
+  }
+}

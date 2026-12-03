@@ -150,21 +150,30 @@ const stormAssets = {
   project: "monsoon-storm-tree-damage-east-valley-az-southwest-hauling-project.jpg",
   limbDetail: "storm-tree-limb-damage-east-valley-az-southwest-hauling-detail.jpg",
   branches: "fallen-tree-branches-home-east-valley-az-southwest-hauling-detail.jpg",
-  roofline: "storm-damage-roofline-east-valley-az-southwest-hauling-detail.heic",
-  impact: "storm-tree-impact-home-exterior-east-valley-az-southwest-hauling-damage-detail.heic",
-  neighborhood: "storm-cleanup-east-valley-az-southwest-hauling-neighborhood-context.heic",
-  crewOne: "fallen-tree-debris-cleanup-east-valley-az-southwest-hauling-crew-01.heic",
-  crewTwo: "storm-tree-debris-removal-east-valley-az-southwest-hauling-crew-02.heic",
-  afterOne: "storm-cleanup-property-east-valley-az-southwest-hauling-after-01.heic",
-  afterTwo: "monsoon-property-cleanup-east-valley-az-southwest-hauling-after.heic",
-  afterThree: "tree-debris-cleanup-east-valley-az-southwest-hauling-after-02.heic",
+  roofline: "storm-damage-roofline-east-valley-az-southwest-hauling-detail.jpg",
+  impact: "storm-tree-impact-home-exterior-east-valley-az-southwest-hauling-damage-detail.jpg",
+  neighborhood: "storm-cleanup-east-valley-az-southwest-hauling-neighborhood-context.jpg",
+  crewOne: "fallen-tree-debris-cleanup-east-valley-az-southwest-hauling-crew-01.jpg",
+  crewTwo: "storm-tree-debris-removal-east-valley-az-southwest-hauling-crew-02.jpg",
+  afterOne: "storm-cleanup-property-east-valley-az-southwest-hauling-after-01.jpg",
+  afterTwo: "monsoon-property-cleanup-east-valley-az-southwest-hauling-after.jpg",
+  afterThree: "tree-debris-cleanup-east-valley-az-southwest-hauling-after-02.jpg",
   homeScrubVideo: "arizona-monsoon-storm-cleanup-southwest-hauling-scrub.mp4",
   videos: [
-    "fallen-tree-storm-cleanup-east-valley-az-southwest-hauling-project-video.mov",
-    "2 fallen-tree-storm-cleanup-east-valley-az-southwest-hauling-project-video.mov",
-    "3 fallen-tree-storm-cleanup-east-valley-az-southwest-hauling-project-video.mov",
-    "4 fallen-tree-storm-cleanup-east-valley-az-southwest-hauling-project-video.mov"
-  ]
+    "fallen-tree-storm-cleanup-east-valley-az-southwest-hauling-project-video-01.mp4",
+    "fallen-tree-storm-cleanup-east-valley-az-southwest-hauling-project-video-02.mp4",
+    "fallen-tree-storm-cleanup-east-valley-az-southwest-hauling-project-video-03.mp4"
+  ],
+  // December 2026 storm job: tree split at the trunk and fell across a pickup in the driveway.
+  // House number and plate are blurred in the photos. Each photo also has a -640 width variant.
+  truckJob: {
+    rootBall: "uprooted-tree-on-pickup-driveway-east-valley-az-southwest-hauling-01.jpg",
+    trunkSections: "fallen-tree-trunk-cut-sections-east-valley-az-southwest-hauling-02.jpg",
+    splitLimb: "storm-split-tree-limb-on-pickup-east-valley-az-southwest-hauling-03.jpg",
+    trunkOnBed: "fallen-tree-trunk-across-pickup-bed-east-valley-az-southwest-hauling-04.jpg",
+    video: "fallen-tree-on-pickup-storm-removal-east-valley-az-southwest-hauling.mp4",
+    poster: "fallen-tree-on-pickup-storm-removal-east-valley-az-southwest-hauling-poster.jpg"
+  }
 };
 
 const stormServices = [
@@ -177,9 +186,10 @@ const stormServices = [
     hero: "Fallen trees. Broken limbs. Yard debris. Damaged fencing. Stumps. Trash. Southwest handles the cleanup, loading and haul-away across the East Valley.",
     details: "When Arizona weather leaves trees, branches, fencing, damaged outdoor items, trash, and debris across a property, Southwest clears the mess. We focus on loading, hauling, and cleanup after monsoons, microbursts, severe winds, rainstorms, and dust storms.",
     removes: ["Fallen tree cleanup", "Large limb removal", "Branch and yard debris", "Damaged fencing debris", "Outdoor furniture and bulk debris", "Driveway and access clearing"],
-    heroImage: stormAssets.pillarBanner,
-    media: [stormAssets.damageBefore, stormAssets.project, stormAssets.treeHero, stormAssets.stumpHero],
+    heroImage: stormAssets.truckJob.trunkOnBed,
+    media: [stormAssets.crewOne, stormAssets.afterOne, stormAssets.damageBefore, stormAssets.stumpHero],
     video: stormAssets.videos[1],
+    featureTruckJob: true,
     faqs: [
       ["What storm debris do you remove?", "We remove fallen limbs, tree debris, palm debris, fencing debris, damaged outdoor items, bulk trash, yard waste, and other non-hazardous storm debris."],
       ["Can you clean up after an Arizona monsoon?", "Yes. Southwest handles post-monsoon cleanup, loading, and haul-away across Queen Creek and the East Valley when scheduling allows."],
@@ -196,9 +206,10 @@ const stormServices = [
     hero: "We do not just remove the tree. We remove the mess around it: limbs, branches, root material, debris, loading, and haul-away.",
     details: "A fallen tree can block a driveway, damage outdoor areas, or scatter heavy branches across the yard. Southwest removes storm-damaged trees and the surrounding debris without claiming arborist, utility-line, or structural repair services.",
     removes: ["Fallen trees", "Storm-damaged trees", "Uprooted trees", "Broken limbs", "Tree debris", "Access-clearing debris"],
-    heroImage: stormAssets.treeHero,
-    media: [stormAssets.branches, stormAssets.limbDetail, stormAssets.pillarBanner, stormAssets.project],
+    heroImage: stormAssets.truckJob.rootBall,
+    media: [stormAssets.crewOne, stormAssets.crewTwo, stormAssets.afterOne, stormAssets.afterThree],
     video: stormAssets.videos[0],
+    featureTruckJob: true,
     faqs: [
       ["Can you remove a tree that fell during a storm?", "Yes. We remove fallen and storm-damaged trees where the work fits Southwest's hauling and cleanup scope."],
       ["Do you remove the entire tree?", "We can remove the tree debris, branches, large sections, and surrounding non-hazardous mess as part of the haul-away."],
@@ -216,8 +227,9 @@ const stormServices = [
     details: "Storm debris removal is for the mixed mess Arizona weather leaves behind. Southwest handles non-hazardous cleanup loads after wind, rain, dust storms, and monsoon damage.",
     removes: ["Tree debris", "Limbs and branches", "Palm debris", "Fence debris", "Damaged outdoor items", "Post-storm trash"],
     heroImage: stormAssets.project,
-    media: [stormAssets.project, stormAssets.damageBefore, stormAssets.branches, stormAssets.pillarBanner],
+    media: [stormAssets.crewTwo, stormAssets.afterTwo, stormAssets.branches, stormAssets.limbDetail],
     video: stormAssets.videos[2],
+    featureTruckJob: true,
     faqs: [["What storm debris can you haul?", "We haul branches, vegetation, fencing debris, outdoor items, bulk debris, yard waste, loose wind-blown material, and non-hazardous trash."], ["Do you handle fence debris?", "Yes. We remove damaged fencing debris as haul-away. Small fence and gate repairs are available through our handyman services."], ["Can you load the debris for me?", "Yes. Loading and haul-away are part of the service."]]
   },
   {
@@ -230,7 +242,8 @@ const stormServices = [
     details: "Southwest can remove and haul away stumps, extracted stump material, and exposed root balls. We do not advertise stump grinding, replanting, grading, irrigation repair, or landscape restoration unless confirmed separately.",
     removes: ["Tree stumps", "Root balls", "Uprooted tree debris", "Heavy wood debris", "Storm-damaged stump material", "Cleanup piles"],
     heroImage: stormAssets.stumpHero,
-    media: [stormAssets.stumpHero, stormAssets.treeHero, stormAssets.damageBefore],
+    media: [stormAssets.truckJob.rootBall, stormAssets.treeHero, stormAssets.afterOne, stormAssets.afterThree],
+    featureTruckJob: true,
     faqs: [["Do you remove stumps?", "Yes. Southwest can remove and haul away tree stumps and related debris where access and job scope fit."], ["Do you remove exposed root balls?", "Yes. Root-ball removal and haul-away are part of the storm cleanup offering."], ["Do you offer stump grinding?", "Stump grinding is not claimed on this site. This page covers stump removal, extraction debris, root-ball removal, and haul-away."]]
   },
   {
@@ -243,8 +256,7 @@ const stormServices = [
     details: "Southwest helps commercial properties clear non-hazardous storm debris from common areas, parking areas, yards, and cleanup piles. We keep the offer focused on cleanup, loading, and hauling without inventing ongoing contracts or repair services.",
     removes: ["Common area debris", "Parking lot debris", "Tree debris", "Fence debris", "Bulk storm debris", "Storm-damaged outdoor items"],
     heroImage: stormAssets.pillarBanner,
-    media: [stormAssets.project, stormAssets.damageBefore, stormAssets.pillarBanner],
-    video: stormAssets.videos[3],
+    media: [stormAssets.project, stormAssets.neighborhood, stormAssets.afterTwo, stormAssets.crewTwo],
     faqs: [["Do you work with HOAs?", "Yes. Southwest can provide quote-based storm cleanup and debris hauling for HOA common areas where the scope fits."], ["Do you work with property managers?", "Yes. Property managers can request storm debris cleanup for rentals, multifamily, and commercial properties."], ["Can you clean commercial common areas?", "Yes. We can remove non-hazardous storm debris from common areas, parking areas, and outdoor cleanup zones."]]
   }
 ];
@@ -630,6 +642,7 @@ function header() {
             ${locations.map((location) => `<a href="/locations/${location.slug}/">${esc(location.city)} AZ</a>`).join("")}
           </div>
         </details>
+        <a class="nav-storm" href="/services/emergency-tree-removal-east-valley-az/">Storm &amp; Tree Removal</a>
         <a href="/about/">About Us</a>
         <a href="/#reviews">Reviews</a>
         <a href="/contact/">Contact</a>
@@ -735,12 +748,17 @@ function stormAltText(filename) {
     [stormAssets.crewTwo]: "Southwest crew removing storm tree debris",
     [stormAssets.afterOne]: "Property area after storm debris cleanup",
     [stormAssets.afterTwo]: "Clean outdoor area after monsoon property cleanup",
-    [stormAssets.afterThree]: "Tree debris cleanup area after haul-away"
+    [stormAssets.afterThree]: "Tree debris cleanup area after haul-away",
+    [stormAssets.truckJob.rootBall]: "Storm-uprooted tree and root ball beside a pickup in an East Valley driveway, chainsaw ready for removal",
+    [stormAssets.truckJob.trunkSections]: "Fallen tree trunk cut into sections on the sidewalk behind a dented pickup",
+    [stormAssets.truckJob.splitLimb]: "Tree split at the trunk by monsoon winds with a large limb resting on a pickup",
+    [stormAssets.truckJob.trunkOnBed]: "Fallen tree trunk lying across the bed of a pickup after an Arizona storm"
   };
   return labels[filename] || "Southwest storm cleanup project media";
 }
 
 function stormCaption(filename) {
+  if (filename.includes("pickup")) return "Recent job: fallen tree on a pickup";
   if (filename.includes("after")) return "After Southwest cleanup and haul-away";
   if (filename.includes("crew")) return "Removal, loading, and debris cleanup";
   if (filename.includes("root-ball") || filename.includes("stump")) return "Root-ball and stump haul-away";
@@ -750,6 +768,46 @@ function stormCaption(filename) {
 
 function stormUrl(filename) {
   return `${stormAssetBase}/${encodeURIComponent(filename).replace(/%2F/g, "/")}`;
+}
+
+function stormPoster(video) {
+  return stormUrl(video.replace(/\.mp4$/, "-poster.jpg"));
+}
+
+function stormImg(filename, { sizes = "(min-width: 980px) 25vw, 50vw", alt = stormAltText(filename), eager = false } = {}) {
+  const small = filename.replace(/\.jpg$/, "-640.jpg");
+  const hasSmall = Object.values(stormAssets.truckJob).includes(filename);
+  const srcset = hasSmall ? ` srcset="${stormUrl(small)} 640w, ${stormUrl(filename)} 1200w" sizes="${sizes}"` : "";
+  return `<img src="${stormUrl(filename)}"${srcset} alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
+}
+
+function truckJobShowcase({ heading = "Recent job: storm-split tree on a pickup", level = "h2", ctaHref = "/services/emergency-tree-removal-east-valley-az/", ctaLabel = "See fallen tree removal" } = {}) {
+  const job = stormAssets.truckJob;
+  return `<section class="section tree-job" aria-label="Recent fallen tree removal job">
+      <div class="tree-job-copy">
+        <p class="reviews-kicker">Storm season is here</p>
+        <${level}>${esc(heading)}</${level}>
+        <p>This week's storm split a tree at the trunk and dropped it across a pickup parked in the driveway. Southwest cut the trunk into sections, cleared the limbs and root ball off the truck and walkway, and loaded the wood and debris for haul-away.</p>
+        <ul class="check-list">
+          <li>Fallen and storm-split trees cut down to manageable sections</li>
+          <li>Limbs, trunk, root ball, and leaf litter loaded and hauled away</li>
+          <li>Driveways, sidewalks, and vehicles cleared so you can move again</li>
+        </ul>
+        <div class="tree-job-actions">
+          <a class="button primary" href="${PHONE_HREF}" aria-label="Call ${PHONE} for tree removal">Call ${PHONE}</a>
+          <a class="button secondary" href="${QUOTE}">Text Photos for a Fast Quote</a>
+        </div>
+        ${ctaHref ? `<a class="contact-link" href="${ctaHref}">${esc(ctaLabel)}</a>` : ""}
+      </div>
+      <div class="tree-job-media">
+        <video controls playsinline preload="metadata" poster="${stormUrl(job.poster)}" aria-label="Video walkthrough of a fallen tree on a pickup before removal">
+          <source src="${stormUrl(job.video)}" type="video/mp4">
+        </video>
+        <div class="tree-job-grid">
+          ${[job.splitLimb, job.trunkOnBed, job.rootBall, job.trunkSections].map((image) => `<figure>${stormImg(image, { sizes: "(min-width: 980px) 18vw, 45vw" })}</figure>`).join("\n          ")}
+        </div>
+      </div>
+    </section>`;
 }
 
 function locationLinks(currentSlug = "", label = "junk removal") {
@@ -886,14 +944,15 @@ function servicePage(service) {
         <article><h3>Landlords and property managers</h3><p>Confirm approvals, unit access, loading instructions, and the next tenant's expected move-in date.</p></article>
       </div>
     </section>` : "";
+  const jobShowcase = service.featureTruckJob ? truckJobShowcase(service.slug === "emergency-tree-removal-east-valley-az" ? { ctaHref: "" } : {}) : "";
   const stormMedia = isStorm ? `<section class="section storm-media">
       <div class="section-heading"><h2>Real East Valley storm cleanup project</h2><p>Actual Southwest project media showing damage, removal work, debris, and clean after conditions.</p></div>
       <div class="storm-feature">
-        <img src="${stormUrl(service.heroImage)}" alt="${esc(service.name)} project scene in the East Valley" loading="lazy">
-        ${service.video ? `<video controls preload="metadata" playsinline poster="${stormUrl(service.heroImage)}"><source src="${stormUrl(service.video)}"></video>` : ""}
+        ${stormImg(service.heroImage, { sizes: "(min-width: 980px) 60vw, 100vw", alt: `${service.name} project scene in the East Valley` })}
+        ${service.video ? `<video controls preload="metadata" playsinline poster="${stormPoster(service.video)}"><source src="${stormUrl(service.video)}" type="video/mp4"></video>` : ""}
       </div>
       <div class="storm-gallery">
-        ${(service.media || []).map((image) => `<figure><img src="${stormUrl(image)}" alt="${esc(stormAltText(image))}" loading="lazy"><figcaption>${esc(stormCaption(image))}</figcaption></figure>`).join("")}
+        ${(service.media || []).map((image) => `<figure>${stormImg(image)}<figcaption>${esc(stormCaption(image))}</figcaption></figure>`).join("")}
       </div>
     </section>
     <section class="section split before-after">
@@ -908,7 +967,8 @@ function servicePage(service) {
         <a class="contact-link" href="${PHONE_HREF}">Call ${PHONE}</a>
       </div>
     </section>` : "";
-  const body = `<section class="section split">
+  const body = `${jobShowcase}
+    <section class="section split">
       <div>
         <h2>${esc(service.name)} service details</h2>
         <p>${esc(service.details)}</p>
@@ -1259,10 +1319,12 @@ function locationPage(location) {
           <li>Stump, root-ball, fence debris, and non-hazardous trash haul-away</li>
         </ul>
       </div>
-      <div class="service-card">
-        <h3>Need storm debris gone?</h3>
-        <p>Start with the storm cleanup hub or call Southwest for quote-based hauling.</p>
-        <a class="button primary" href="/services/monsoon-storm-cleanup-east-valley-az/">Storm Cleanup Services</a>
+      <div class="service-card storm-location-card">
+        <figure class="storm-location-photo">${stormImg(stormAssets.truckJob.trunkOnBed, { sizes: "(min-width: 980px) 40vw, 100vw" })}<figcaption>Recent job: storm-downed tree on a pickup</figcaption></figure>
+        <h3>Tree down in ${esc(location.city)}?</h3>
+        <p>Text photos of the tree, what it landed on, and the access path. Southwest cuts it down to size, loads it, and hauls it away.</p>
+        <a class="button primary" href="/services/emergency-tree-removal-east-valley-az/">Fallen tree removal in ${esc(location.city)}</a>
+        <a class="contact-link" href="/services/monsoon-storm-cleanup-east-valley-az/">Storm cleanup services</a>
         <a class="contact-link" href="${PHONE_HREF}">Call ${PHONE}</a>
       </div>
     </section>
@@ -1475,7 +1537,9 @@ function updateHome() {
       </section>`;
   html = html.replace(/<section class="section split homepage-storm">[\s\S]*?<\/section>\s*<section class="section seo-content"/, `<section class="section seo-content"`);
   html = html.replace(/<div class="service-grid">\s*<article><span>01<\/span><h3><a href="\/services\/junk-removal-east-valley-az\/?">[\s\S]*?<\/div>\s*<\/section>\s*<section class="section why-choose"/, `${serviceGrid}\n    </section>\n    <section class="section why-choose"`);
+  html = html.replace(/<section class="section tree-job"[\s\S]*?<\/section>\s*/g, "");
   html = html.replace(/<\/section>\s*<section class="section services" id="services">/, `</section>
+      ${truckJobShowcase({ heading: "Storm took a tree down? We clear it." })}
       ${stormSequence}
     <section class="section services" id="services">`);
   html = html.replace(/<div class="area-links" aria-label="Service area links">[\s\S]*?<\/section>\s*<section class="section seo-content"/, `<div class="area-links" aria-label="Service area links">
