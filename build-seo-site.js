@@ -521,7 +521,7 @@ function canonical(route) {
 }
 
 function normalizePageLinks(html) {
-  return html.replace(/href="(\/(?:services|locations|about|contact)(?:\/[^"#?]*)?)\/(#|")/g, 'href="$1$2');
+  return html.replace(/href="(\/(?:services|locations|about|contact|privacy-policy)(?:\/[^"#?]*)?)\/(#|")/g, 'href="$1$2');
 }
 
 function localBusinessSchema(description) {
@@ -664,6 +664,7 @@ function footer() {
         <a href="${PHONE_HREF}">${PHONE}</a>
         <a href="${EMAIL_HREF}">${EMAIL}</a>
         <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
       </div>
     </footer>`;
 }
@@ -1349,11 +1350,27 @@ function contactPage() {
         <label>Preferred pickup date<input type="date" name="pickup_date"></label>
         <label class="full">Message<textarea name="message" rows="5" placeholder="Tell us what needs to go, where it is, and any access details."></textarea></label>
         <button class="button primary full" type="submit">Request My Free Quote</button>
-        <p class="form-note" id="form-note">Submissions are addressed to <a href="${EMAIL_HREF}">${EMAIL}</a>. You can also call <a href="${PHONE_HREF}">${PHONE}</a>.</p>
+        <p class="form-note" id="form-note">Submissions are addressed to <a href="${EMAIL_HREF}">${EMAIL}</a>. You can also call <a href="${PHONE_HREF}">${PHONE}</a>. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
       </form>
     </section>
     <section class="section services"><div class="section-heading"><h2>Popular quote requests</h2><p>Common services customers ask about.</p></div>${serviceCards(services.slice(0, 6))}</section>`;
   return layout({ route, title, description, h1: "Contact Southwest Hauling for a Free Quote", intro: "Need local junk removal near you? Send details for a fast quote from Southwest Hauling.", body });
+}
+
+function privacyPage() {
+  const route = "privacy-policy";
+  const title = "Privacy Policy | Southwest Hauling & Handyman Services LLC";
+  const description = "Privacy Policy for Southwest Hauling & Handyman Services LLC in Queen Creek, AZ. Learn what we collect when you request a quote and how we use it.";
+  const body = `<section class="section split">
+      <article>
+        <h2>Privacy Policy — ${esc(BUSINESS)}</h2>
+        <p>We collect only the information you give us when you request a quote: your name, phone number, address, what needs hauling, and your preferred date. We use it only to contact you, provide a quote, and schedule your pickup.</p>
+        <p>We do not sell or share your information with third parties for marketing.</p>
+        <p>If you have questions, contact Chris at <a href="${PHONE_HREF}">${PHONE}</a> or <a href="${EMAIL_HREF}">${EMAIL}</a>, ${esc(BUSINESS)}, ${ADDRESS}.</p>
+      </article>
+      <div class="service-card"><h3>Questions about your information?</h3><p>${ADDRESS}</p><p><a href="${PHONE_HREF}">${PHONE}</a></p><p><a href="${EMAIL_HREF}">${EMAIL}</a></p><a class="contact-link" href="/contact/">Contact Southwest Hauling</a></div>
+    </section>`;
+  return layout({ route, title, description, h1: "Privacy Policy", intro: "How Southwest Hauling & Handyman Services handles the information you share when you request a quote.", body, heroVideo: null });
 }
 
 function aliasPage(fromRoute, toRoute, label) {
@@ -1502,6 +1519,7 @@ function sitemap() {
     { route: "services", priority: "0.9" },
     { route: "about", priority: "0.8" },
     { route: "contact", priority: "0.8" },
+    { route: "privacy-policy", priority: "0.3" },
     ...services.map((service) => ({ route: `services/${service.slug}` })),
     ...locations.map((location) => ({ route: `locations/${location.slug}` })),
     ...queenCreekAreas.map((area) => ({ route: `locations/queen-creek-az/${area.slug}` })),
@@ -1521,6 +1539,7 @@ updateHome();
 write("services", servicesHub());
 write("about", aboutPage());
 write("contact", contactPage());
+write("privacy-policy", privacyPage());
 services.forEach((service) => write(`services/${service.slug}`, service === handymanService ? handymanPage(service) : servicePage(service)));
 locations.forEach((location) => write(`locations/${location.slug}`, locationPage(location)));
 queenCreekAreas.forEach((area) => write(`locations/queen-creek-az/${area.slug}`, queenCreekAreaPage(area)));
